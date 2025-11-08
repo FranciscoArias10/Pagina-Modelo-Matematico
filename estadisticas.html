@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Estadísticas del Sistema de Monitoreo</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      overflow-x: hidden;
+      text-align: center;
+      padding-top: 100px;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 30px 60px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      z-index: 10;
+      background: rgba(10, 10, 10, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    nav {
+      display: flex;
+      gap: 40px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    nav a:hover { color: #00d4ff; }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+      transition: width 0.3s;
+    }
+
+    nav a:hover::after { width: 100%; }
+
+    /* Secciones */
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 900;
+      color: #00d4ff;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #7b2ff7;
+    }
+
+    canvas {
+      margin: 20px auto;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 800px;
+      width: 100%;
+    }
+
+    p {
+      color: #ccc;
+      line-height: 1.6;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 20px;
+      font-size: 14px;
+      color: #777;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+   <nav>
+        <a href="index.html">Inicio</a>
+        <a href="estadisticas.html">Estadísticas</a>
+        <a href="monitoreo.html" onclick="openUploadModal(); return false;">Ver Monitoreo</a>
+    </nav>
+  </header>
+
+  <section>
+    <h1>📊 Estadísticas del Sistema de Monitoreo</h1>
+    <p>Visualización de datos sobre la cámara inteligente y la población con discapacidad en Ecuador.</p>
+  </section>
+
+  <section>
+    <h2>🎥 Estadísticas de la Cámara</h2>
+    <canvas id="graficoCamara"></canvas>
+  </section>
+
+  <section>
+    <h2>🧑‍🦽 Personas con Discapacidad en Ecuador</h2>
+    <p>Datos aproximados basados en el Consejo Nacional para la Igualdad de Discapacidades (CONADIS).</p>
+    <canvas id="graficoDiscapacidad"></canvas>
+    <canvas id="graficoProvincia"></canvas>
+  </section>
+
+  <footer>
+    © 2025 Sistema de Monitoreo Inteligente — Datos simulados y públicos.
+  </footer>
+
+  <script>
+    // --- Gráfico 1: Estadísticas de la cámara (simulación) ---
+    const ctxCam = document.getElementById('graficoCamara').getContext('2d');
+    new Chart(ctxCam, {
+      type: 'line',
+      data: {
+        labels: ['08:00', '09:00', '10:00', '11:00', '12:00'],
+        datasets: [{
+          label: 'Personas detectadas por hora',
+          data: [5, 9, 13, 7, 11],
+          borderColor: '#00d4ff',
+          backgroundColor: 'rgba(0, 212, 255, 0.2)',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: { 
+          y: { beginAtZero: true, ticks: { color: '#ccc' } },
+          x: { ticks: { color: '#ccc' } }
+        },
+        plugins: {
+          legend: { labels: { color: '#fff' } }
+        }
+      }
+    });
+
+    // --- Gráfico 2: Personas con discapacidad por tipo ---
+    const ctxDis = document.getElementById('graficoDiscapacidad').getContext('2d');
+    new Chart(ctxDis, {
+      type: 'doughnut',
+      data: {
+        labels: ['Física', 'Visual', 'Auditiva', 'Intelectual', 'Psicosocial'],
+        datasets: [{
+          label: 'Distribución por tipo',
+          data: [40, 25, 15, 10, 10],
+          backgroundColor: [
+            '#00d4ff',
+            '#7b2ff7',
+            '#ff8c00',
+            '#00ff88',
+            '#ff006e'
+          ]
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { labels: { color: '#fff' } }
+        }
+      }
+    });
+
+    // --- Gráfico 3: Personas con discapacidad por provincia (valores estimados) ---
+    const ctxProv = document.getElementById('graficoProvincia').getContext('2d');
+    new Chart(ctxProv, {
+      type: 'bar',
+      data: {
+        labels: ['Pichincha', 'Guayas', 'Manabí', 'Azuay', 'El Oro', 'Los Ríos'],
+        datasets: [{
+          label: 'Número de personas registradas',
+          data: [98000, 87000, 65000, 43000, 32000, 29000],
+          backgroundColor: '#7b2ff7'
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: { 
+          y: { beginAtZero: true, ticks: { color: '#ccc' } },
+          x: { ticks: { color: '#ccc' } }
+        },
+        plugins: {
+          legend: { labels: { color: '#fff' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
