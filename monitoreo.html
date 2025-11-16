@@ -2,51 +2,331 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" href="icon.png" type="image/png">
-  <title>Monitoreo de Semáforo Inteligente</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitor de Semáforo Inteligente</title>
   <style>
-    /* --- Estilos generales --- */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+   * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background: #0a0a0a;
+      min-height: 100vh;
+      padding: 20px;
       color: #fff;
-      overflow-x: hidden;
-      text-align: center;
-      padding-top: 100px;
     }
 
-    /* --- Encabezado --- */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 30px 60px;
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    /* SEMÁFORO */
+    .semaforo-container {
+      background: rgba(20,20,30,0.95);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
       display: flex;
-      justify-content: flex-end;
+      flex-direction: column;
       align-items: center;
-      z-index: 10;
-      background: rgba(10, 10, 10, 0.8);
-      backdrop-filter: blur(10px);
     }
 
-    nav {
+    .semaforo-title {
+      font-size: 24px;
+      color: #00d4ff;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+
+    .semaforo {
+      background: #2c3e50;
+      border-radius: 20px;
+      padding: 30px 40px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
       display: flex;
-      gap: 40px;
+      flex-direction: column;
+      gap: 25px;
     }
 
-    nav a {
+    .luz {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      box-shadow: inset 0 5px 15px rgba(0,0,0,0.5);
+      transition: all 0.3s ease;
+    }
+
+    .luz.rojo {
+      background: #400;
+      border: 5px solid #800;
+    }
+
+    .luz.rojo.active {
+      background: #ff0000;
+      border: 5px solid #ff4444;
+      box-shadow: 0 0 40px #ff0000, inset 0 0 20px #ff6666;
+      animation: pulse-red 1.5s infinite;
+    }
+
+    .luz.amarillo {
+      background: #440;
+      border: 5px solid #880;
+    }
+
+    .luz.amarillo.active {
+      background: #ffff00;
+      border: 5px solid #ffff44;
+      box-shadow: 0 0 40px #ffff00, inset 0 0 20px #ffff66;
+      animation: pulse-yellow 1.5s infinite;
+    }
+
+    .luz.verde {
+      background: #040;
+      border: 5px solid #080;
+    }
+
+    .luz.verde.active {
+      background: #00ff00;
+      border: 5px solid #44ff44;
+      box-shadow: 0 0 40px #00ff00, inset 0 0 20px #66ff66;
+      animation: pulse-green 1.5s infinite;
+    }
+
+    @keyframes pulse-red {
+      0%, 100% { box-shadow: 0 0 40px #ff0000, inset 0 0 20px #ff6666; }
+      50% { box-shadow: 0 0 60px #ff0000, inset 0 0 30px #ff6666; }
+    }
+
+    @keyframes pulse-yellow {
+      0%, 100% { box-shadow: 0 0 40px #ffff00, inset 0 0 20px #ffff66; }
+      50% { box-shadow: 0 0 60px #ffff00, inset 0 0 30px #ffff66; }
+    }
+
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 0 40px #00ff00, inset 0 0 20px #66ff66; }
+      50% { box-shadow: 0 0 60px #00ff00, inset 0 0 30px #66ff66; }
+    }
+
+    .estado-actual {
+      margin-top: 30px;
+      font-size: 24px;
+      font-weight: bold;
       color: #fff;
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 16px;
-      position: relative;
-      transition: 0.3s;
+      text-align: center;
+      padding: 15px 30px;
+      background: rgba(40,40,50,0.8);
+      border-radius: 10px;
     }
 
-    nav a:hover { color: #00d4ff; }
+    /* PANEL DE INFORMACIÓN */
+    .info-container {
+      background: rgba(20,20,30,0.95);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
 
+    .info-title {
+      font-size: 24px;
+      color: #00d4ff;
+      margin-bottom: 25px;
+      font-weight: bold;
+    }
+
+    .info-card {
+      background: linear-gradient(135deg, #00d4ff 0%, #7b2ff7 100%);
+      color: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .info-label {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .info-value {
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 18px;
+      background: rgba(40,40,50,0.6);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .info-row-label {
+      color: #b0b0b0;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .info-row-value {
+      color: #fff;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    /* REGISTRO DE EVENTOS */
+    .eventos-container {
+      background: rgba(20,20,30,0.95);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .eventos-title {
+      font-size: 24px;
+      color: #00d4ff;
+      margin-bottom: 25px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-limpiar {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .btn-limpiar:hover {
+      background: #c0392b;
+      transform: translateY(-2px);
+    }
+
+    .eventos-list {
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+
+    .evento {
+      background: rgba(40,40,50,0.6);
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border-left: 5px solid #00d4ff;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .evento.peaton {
+      border-left-color: #e74c3c;
+      background: rgba(231, 76, 60, 0.1);
+    }
+
+    .evento-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .evento-time {
+      color: #b0b0b0;
+      font-size: 14px;
+    }
+
+    .evento-details {
+      color: #b0b0b0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* CONTROLES DE SIMULACIÓN */
+    .controles {
+      background: rgba(20,20,30,0.95);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    .controles-title {
+      font-size: 20px;
+      color: #00d4ff;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: white;
+    }
+
+    .btn-rojo {
+      background: #e74c3c;
+    }
+
+    .btn-amarillo {
+      background: #f39c12;
+    }
+
+    .btn-verde {
+      background: #27ae60;
+    }
+
+    .btn-peaton {
+      background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Navegación */
     nav a::after {
       content: '';
       position: absolute;
@@ -57,150 +337,284 @@
       background: linear-gradient(90deg, #00d4ff, #7b2ff7);
       transition: width 0.3s;
     }
-
-    nav a:hover::after { width: 100%; }
-
-    /* --- Títulos --- */
-    h1 {
-      font-size: 32px;
-      font-weight: 700;
-      margin-bottom: 30px;
+    nav a:hover {
       color: #00d4ff;
     }
+    nav a:hover::after {
+      width: 100%;
+    }
 
-    /* --- Sección de cámaras --- */
-    #camara, #camaraLocal {
+    /* Responsive */
+    @media (max-width: 968px) {
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Scrollbar personalizado */
+    .eventos-list::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .eventos-list::-webkit-scrollbar-track {
+      background: rgba(40,40,50,0.5);
       border-radius: 10px;
-      margin-bottom: 20px;
-      border: 2px solid #00d4ff;
     }
 
-    .cam-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
+    .eventos-list::-webkit-scrollbar-thumb {
+      background: #00d4ff;
+      border-radius: 10px;
     }
 
-    /* --- Semáforo y LCD --- */
-    #estado {
-      font-size: 2em;
-      margin: 10px;
+    .eventos-list::-webkit-scrollbar-thumb:hover {
+      background: #7b2ff7;
     }
-
-    #lcd {
-      border: 2px solid #333;
-      padding: 10px;
-      margin: 10px auto;
-      background: #000;
-      color: #0f0;
-      font-family: monospace;
-      width: fit-content;
-    }
-
-    .rojo { color: red; }
-    .verde { color: green; }
-    .amarillo { color: orange; }
-
-    /* --- Botón activar cámara --- */
-    #activarCam {
-      display: inline-block;
-      padding: 12px 30px;
-      background: linear-gradient(135deg, #00d4ff, #7b2ff7);
-      border: none;
-      border-radius: 30px;
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-
-    #activarCam:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.5);
-    }
-
   </style>
 </head>
 <body>
-
-  <!-- 🔝 Navegación -->
-  <header>
-    <nav>
-        <a href="index.html">Inicio</a>
-        <a href="estadisticas.html">Estadísticas</a>
-        <a href="monitoreo.html" onclick="openUploadModal(); return false;">Ver Monitoreo</a>
+  <header style="
+  position: relative;
+  width: 100%;
+  padding: 30px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  margin-bottom: 25px;
+  ">
+    <div class="logo" style="
+    font-size: 30px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    ">Sistema Semafórico de Priorización Peatonal</div>
+    <nav style="display: flex; gap: 40px;">
+      <a href="index.html" style="
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      position: relative;
+      transition: 0.3s;
+      ">Inicio</a>
+      <a href="estadisticas.html" style="
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      position: relative;
+      transition: 0.3s;
+      ">Estadísticas</a>
+      <a href="monitoreo.html" style="
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      position: relative;
+      transition: 0.3s;
+      ">Ver Monitoreo</a>
     </nav>
   </header>
+  
+  <div class="container">
+    <div class="main-content">
+      <!-- SEMÁFORO -->
+      <div class="semaforo-container">
+        <h2 class="semaforo-title">Semáforo en Tiempo Real</h2>
+        <div class="semaforo">
+          <div class="luz rojo" id="luzRoja"></div>
+          <div class="luz amarillo" id="luzAmarilla"></div>
+          <div class="luz verde" id="luzVerde"></div>
+        </div>
+        <div class="estado-actual" id="estadoActual">🔴 ROJO</div>
+      </div>
 
-  <!-- 🚦 Contenido principal -->
-  <h1> Semáforo Inteligente con Detección de Peatones</h1>
+      <!-- PANEL DE INFORMACIÓN -->
+      <div class="info-container">
+        <h2 class="info-title">Información del Sistema</h2>
+        <div class="info-card">
+          <div class="info-label">Total de Peatones</div>
+          <div class="info-value" id="contadorPeatones">0</div>
+        </div>
+        <div class="info-row"><span class="info-row-label">📅 Fecha</span><span class="info-row-value" id="fechaActual">--/--/----</span></div>
+        <div class="info-row"><span class="info-row-label">🕒 Hora Actual</span><span class="info-row-value" id="horaActual">--:--:--</span></div>
+        <div class="info-row"><span class="info-row-label">⏱️ Última Detección</span><span class="info-row-value" id="ultimaDeteccion">--:--:--</span></div>
+        <div class="info-row"><span class="info-row-label">🚦 Estado Semáforo</span><span class="info-row-value" id="estadoSemaforo">🔴 ROJO</span></div>
+        <button id="btnConectar" style="margin-top:15px;padding:10px 20px;border:none;background:#27ae60;color:white;border-radius:8px;cursor:pointer;font-weight:bold;">🔌 Conectar ESP32</button>
+      </div>
 
-  <div class="cam-container">
-    <!-- Cámara del ESP32 -->
-    <div>
-      <h2> Cámara del Semáforo (ESP32)</h2>
-      <img id="camara" src="http://192.168.1.120:81/stream" width="400"  alt="Stream de cámara ESP32">
     </div>
 
-    <!-- Cámara local del dispositivo -->
-    <div>
-      <h2>Cámara del Dispositivo</h2>
-      <video id="camaraLocal" width="1000" height="400" autoplay playsinline></video><br>
-      <button id="activarCam">Activar Cámara</button>
+    <!-- REGISTRO DE EVENTOS -->
+    <div class="eventos-container" style="margin-top: 30px;">
+      <div class="eventos-title">
+        <span>📋 Registro de Eventos</span>
+        <button class="btn-limpiar" onclick="limpiarEventos()">🗑️ Limpiar</button>
+      </div>
+      <div class="eventos-list" id="eventosLista">
+        <div class="evento">
+          <div class="evento-header">
+            <span>🚦 Sistema Iniciado</span>
+            <span class="evento-time" id="inicioTime">--:--:--</span>
+          </div>
+          <div class="evento-details">
+            El sistema de monitoreo está activo y listo para detectar peatones.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TERMINAL SERIAL -->
+    <div class="eventos-container" style="margin-top: 30px;">
+      <div class="eventos-title">
+        <span>💻 Monitor Serial (Debug)</span>
+        <button class="btn-limpiar" onclick="limpiarTerminal()">🗑️ Limpiar</button>
+      </div>
+      <div id="terminal" style="background:#1e1e1e;color:#00ff00;padding:20px;border-radius:10px;font-family:'Courier New',monospace;font-size:13px;max-height:300px;overflow-y:auto;line-height:1.8;">
+        <div style="color:#888;">--- Terminal Serial Iniciada ---</div>
+      </div>
     </div>
   </div>
 
-  <div id="estado" class="verde">🟢 Semáforo en VERDE</div>
-  <div id="peaton">🚶‍♂ Sin peatones detectados</div>
-  <div id="lcd">LCD: Semáforo en VERDE</div>
-
   <script>
-    // --- Activar cámara del dispositivo ---
-    const activarCamBtn = document.getElementById("activarCam");
-    const video = document.getElementById("camaraLocal");
+    let port;
+    let contadorPeatones = 0;
+    let luzActual = 'rojo';
 
-    activarCamBtn.addEventListener("click", async () => {
+    // Actualizar hora actual
+    function actualizarHora() {
+      const ahora = new Date();
+      document.getElementById('horaActual').textContent = ahora.toLocaleTimeString('es-EC');
+      document.getElementById('fechaActual').textContent = ahora.toLocaleDateString('es-EC');
+    }
+    setInterval(actualizarHora, 1000);
+
+    // --- CONTROL VISUAL DEL SEMÁFORO ---
+    function cambiarLuz(color) {
+      document.getElementById('luzRoja').classList.remove('active');
+      document.getElementById('luzAmarilla').classList.remove('active');
+      document.getElementById('luzVerde').classList.remove('active');
+      let emoji = '', texto = '';
+      if (color === 'rojo') { emoji = '🔴'; texto = 'ROJO'; document.getElementById('luzRoja').classList.add('active'); }
+      else if (color === 'amarillo') { emoji = '🟡'; texto = 'AMARILLO'; document.getElementById('luzAmarilla').classList.add('active'); }
+      else if (color === 'verde') { emoji = '🟢'; texto = 'VERDE'; document.getElementById('luzVerde').classList.add('active'); }
+      document.getElementById('estadoActual').textContent = `${emoji} ${texto}`;
+      document.getElementById('estadoSemaforo').textContent = `${emoji} ${texto}`;
+      agregarEvento('cambio', `Semáforo cambiado a ${emoji} ${texto}`);
+    }
+
+    function agregarEvento(tipo, mensaje) {
+      const lista = document.getElementById('eventosLista');
+      const div = document.createElement('div');
+      div.className = `evento ${tipo === 'peaton' ? 'peaton' : ''}`;
+      const hora = new Date().toLocaleTimeString('es-EC');
+      div.innerHTML = `
+        <div class="evento-header">
+          <span>${mensaje}</span>
+          <span class="evento-time">${hora}</span>
+        </div>
+        <div class="evento-details">📊 Contador total: ${contadorPeatones} peatones</div>
+      `;
+      lista.prepend(div);
+    }
+
+    // --- CONEXIÓN SERIAL ---
+    document.getElementById("btnConectar").addEventListener("click", async () => {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-        video.srcObject = stream;
-        activarCamBtn.textContent = "Cámara Activada ✅";
-        activarCamBtn.disabled = true;
+        if (!("serial" in navigator)) {
+          alert("Tu navegador no soporta Web Serial API. Usa Chrome o Edge.");
+          return;
+        }
+
+        if (!port) port = await navigator.serial.requestPort();
+        await port.open({ baudRate: 115200 });
+
+        const decoder = new TextDecoderStream();
+        const inputDone = port.readable.pipeTo(decoder.writable);
+        const reader = decoder.readable.getReader();
+
+        agregarEvento('info', '🔌 Conectado al ESP32');
+        console.log("Conectado al puerto serie");
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          if (value) procesarDato(value.trim());
+        }
       } catch (err) {
-        alert("Error al acceder a la cámara: " + err.message);
+        console.error(err);
+        alert("Error de conexión: " + err.message);
       }
     });
 
-    // --- Simulación de actualización del estado (puede reemplazarse con datos reales del ESP32) ---
-    setInterval(() => {
-      fetch('/estado') // ejemplo: retorna {"color":"rojo", "peaton":true}
-        .then(res => res.json())
-        .then(data => {
-          const estado = document.getElementById("estado");
-          const lcd = document.getElementById("lcd");
-          const peaton = document.getElementById("peaton");
-          
-          if (data.color === "rojo") {
-            estado.textContent = "🔴 Semáforo en ROJO";
-            estado.className = "rojo";
-            lcd.textContent = "LCD: Semáforo en ROJO";
-          } else if (data.color === "amarillo") {
-            estado.textContent = "🟡 Semáforo en AMARILLO";
-            estado.className = "amarillo";
-            lcd.textContent = "LCD: Semáforo en AMARILLO";
-          } else {
-            estado.textContent = "🟢 Semáforo en VERDE";
-            estado.className = "verde";
-            lcd.textContent = "LCD: Semáforo en VERDE";
-          }
-          
-          peaton.textContent = data.peaton ? "🚶‍♂ Peatón detectado" : "🟩 Sin peatones";
-        })
-        .catch(() => {
-          console.warn("Error obteniendo datos del semáforo");
-        });
-    }, 1000);
-  </script>
+    // --- INTERPRETAR DATOS DEL SERIAL ---
+    function procesarDato(linea) {
+      // Mostrar en terminal primero
+      agregarLineaTerminal(linea);
+      
+      console.log("Dato recibido:", linea);
+      const lineaUpper = linea.toUpperCase().trim();
 
+      // ===== NUEVO: EXTRAER NÚMERO DEL CONTADOR =====
+      // Buscar patrones como "Contador total: 5 peatones" o "Contador total:\n5 peatones"
+      const matchContador = linea.match(/contador\s+total[:\s]+(\d+)/i);
+      if (matchContador) {
+        const nuevoContador = parseInt(matchContador[1]);
+        if (!isNaN(nuevoContador) && nuevoContador !== contadorPeatones) {
+          const contadorAnterior = contadorPeatones;
+          contadorPeatones = nuevoContador;
+          document.getElementById('contadorPeatones').textContent = contadorPeatones;
+          document.getElementById('ultimaDeteccion').textContent = new Date().toLocaleTimeString('es-EC');
+          
+          // Solo agregar evento si aumentó el contador
+          if (nuevoContador > contadorAnterior) {
+            agregarEvento('peaton', `🚶 Contador actualizado a ${contadorPeatones} peatones`);
+          }
+        }
+      }
+
+      // Detectar cambios de color del semáforo
+      let colorDetectado = null;
+      
+      if (lineaUpper.includes("ROJO") || lineaUpper.includes("RED")) {
+        colorDetectado = 'rojo';
+        cambiarLuz('rojo');
+      } 
+      else if (lineaUpper.includes("AMARILLO") || lineaUpper.includes("YELLOW")) {
+        colorDetectado = 'amarillo';
+        cambiarLuz('amarillo');
+      } 
+      else if (lineaUpper.includes("VERDE") || lineaUpper.includes("GREEN")) {
+        colorDetectado = 'verde';
+        cambiarLuz('verde');
+      }
+    }
+
+    // --- FUNCIONES DE TERMINAL ---
+    function agregarLineaTerminal(texto) {
+      const terminal = document.getElementById('terminal');
+      const hora = new Date().toLocaleTimeString('es-EC');
+      const linea = document.createElement('div');
+      linea.innerHTML = `<span style="color:#666;">[${hora}]</span> <span style="color:#00ff00;">${texto}</span>`;
+      terminal.appendChild(linea);
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    function limpiarTerminal() {
+      document.getElementById('terminal').innerHTML = '<div style="color:#888;">--- Terminal limpiada ---</div>';
+    }
+
+    function limpiarEventos() {
+      document.getElementById('eventosLista').innerHTML = '<div class="evento"><div class="evento-header"><span>🗑️ Eventos limpiados</span><span class="evento-time">' + new Date().toLocaleTimeString('es-EC') + '</span></div></div>';
+    }
+
+    window.onload = () => {
+      actualizarHora();
+      cambiarLuz('rojo');
+      document.getElementById('inicioTime').textContent = new Date().toLocaleTimeString('es-EC');
+    };
+  </script>
 </body>
 </html>
